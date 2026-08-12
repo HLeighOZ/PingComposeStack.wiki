@@ -1,1 +1,1 @@
-[Architecture](https://github.com/HLeighOZ/PingComposeStack/wiki/Ping-Identity-Docker-Compose-Stack-with-Traefik-Proxy)
+[# Architecture](https://github.com/HLeighOZ/PingComposeStack/wiki/Ping-Identity-Docker-Compose-Stack-with-Traefik-Proxy)

@@ -1,7 +1,7 @@
 Welcome to the PingComposeStack wiki!
 
-```
-
+````
+```mermaid
 
 %%{init: {"flowchart": {"wrappingWidth": 9999}}}%%
 graph TD
@@ -29,8 +29,11 @@ graph TD
     pingaccess ---> |<b>Sites: anything</b>|echo-server
     pingaccess ---> |<b>Token Provider:</b></br>pingfederate-admin:9999|pingfederate-admin
     pingaccess ---> |<b>Proxied Token Provider:<b>&lt;br/&gt;pf.ping.hml-lab.com:443 ➡️ pingfederate:9031|pingfederate
+
     pingfederate -->|<b>DataStore:</b>&lt;br/&gt;OauthClients&lt;br/&gt;User Auth| pingdirectory
-```
+    
+    ```
+````
 
 # References:
 

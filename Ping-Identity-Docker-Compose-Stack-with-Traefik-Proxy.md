@@ -7,18 +7,26 @@ The idea behind this lab note is to provide some guidance on setting up a Docker
 * Ping Access
 
 Included in the stack is a deployment of Traefik - that will be be used for two purposes: 
-* Provide Web Proxy for 3 x Ping Products - and LDAPS Passthrough
+* Provide Reverse Proxy for 3 x Ping Products - and LDAPS Passthrough
 * Provide a single Trusted wild card Certificate for Web and LDAP Access via Let Encrypt 
 * Traefik to be configured with Docker Dynamic Discovery - making use of “labels” provided on each backend Ping Service
 
+# What do I use it for
+As this solution includes:
+*  A general Reverse Proxy (Traefik) - concepts that are used in Kubernetes for Ingress and Gateway API apply to both platforms.
+*  A Ping Identity secured Gateway for controlling access to Web Applications and API's via standard OAuth Token and Web Sessions for SSO
+*  Ping Federate 
+
 # Key DNS Requirement:
-For this solution to work - you will need to own a valid domain - I use the Free Cloudflare management with minimal annual DNS Registration fee. (aroubnd $10 USD / year)
-This is required for the Lets Encrypt ACME Wild Card Certificate generation - and also provides a internally resolvable range of service names.
-For example: my registered Domain is "hml-lab.com" - for this lab - I use a "ping.hml-lab.com" subdomain for all the services.
+For this solution to work - you will need to own a valid domain - I use the Free Cloudflare account plan with a minimal annual DNS Registration fee. (around $10 USD / year)
+This is required for the Lets Encrypt ACME Wild Card Certificate generation by the Traefik implementation - and also provides a internally resolvable range of service names.
+**NOTE:** While my Domain is reqistered with Cloudflare - it is only used for the DNS-01 Challenge to obtain the Trusted Let's Encrypt Certificate.  All network traffic - and even the HomeLAB "local" DNS Service registration is accomplished locally - with no additional Firewall ports or Port Forwarding required to be configured. Traffic is all local to my HomeLAB.
+For example: my registered Domain is "hml-lab.com" - for this lab - I used a "ping.hml-lab.com" subdomain for all the services.
 My HomeLab Router (OpenWRT) is configured to resolve all "*.ping.hml-lab.com" names to the Docker VM - and the Traefik Service then handles the routing.
 
 
 # Platform
+
 I used an Ubuntu Server 2026.04 LTS VM running on a VMWare on my Windows Laptop.
 * 8GB RAM
 * 300 GB VDisk

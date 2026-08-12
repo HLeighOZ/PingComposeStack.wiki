@@ -1,6 +1,6 @@
 Welcome to the PingComposeStack wiki!
 
-# Architecure Overview
+# Architectural Overview
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 9999}}}%%
 graph TD

@@ -14,7 +14,7 @@ Included in the stack is a deployment of Traefik - that will be be used for two 
 # What do I use it for ?
 As this solution includes:
 *  A general Reverse Proxy (Traefik) - concepts that are used in Kubernetes for Ingress and Gateway API apply to both platforms.
-*  A Ping Identity secured Gateway for controlling access to Web Applications and API's via standard OAuth Token and Web Sessions for SSO
+*  A Ping Access secured Gateway for controlling access to Web Applications and API's via standard OAuth Token and Web Sessions for SSO
 *  Ping Federate - provides federation and identity bridge for user authentication and standard based SSO
 *  Ping Directory - LDAP Directory used to provide Identity authorisation source - as well as configured as external data store for Ping Federate OAuth Client, Grants and Persistent Sessions
 
@@ -24,7 +24,9 @@ In addition - as this is deployed using Ping's DEVOPS techniques - it can be use
 # Key DNS Requirement:
 For this solution to work - you will need to own a valid domain - I use the Free Cloudflare account plan with a minimal annual DNS Registration fee. (around $10 USD / year)
 This is required for the Lets Encrypt ACME Wild Card Certificate generation by the Traefik implementation - and also provides a internally resolvable range of service names.
+
 **NOTE:** While my Domain is registered with Cloudflare - it is only used for the DNS-01 Challenge to obtain the Trusted Let's Encrypt Certificate.  All network traffic - and even the HomeLAB "local" DNS Service registration is accomplished locally - with no additional Firewall ports or Port Forwarding required to be configured. Traffic is all local to my HomeLAB.
+
 For example: my registered Domain is "hml-lab.com" - for this lab - I used a "ping.hml-lab.com" subdomain for all the services.
 My HomeLab Router (OpenWRT) is configured to resolve all "*.ping.hml-lab.com" names to the Docker VM - and the Traefik Service then handles the routing.
 

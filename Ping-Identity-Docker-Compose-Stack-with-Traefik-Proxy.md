@@ -1,5 +1,39 @@
 Welcome to the PingComposeStack wiki!
 
+# Introduction
+The idea behind this lab note is to provide some guidance on setting up a Docker Compose Stack including 3 x Ping Identity Products:
+* Ping Federate
+* Ping Directory
+* Ping Access
+
+Included in the stack is a deployment of Traefik - that will be be used for two purposes: 
+* Provide Web Proxy for 3 x Ping Products - and LDAPS Passthrough
+* Provide a single Trusted wild card Certificate for Web and LDAP Access via Let Encrypt 
+* Traefik to be configured with Docker Dynamic Discovery - making use of “labels” provided on each backend Ping Service
+
+# Key DNS Requirement:
+For this solution to work - you will need to own a valid domain - I use the Free Cloudflare management with minimal annual DNS Registration fee. (aroubnd $10 USD / year)
+This is required for the Lets Encrypt ACME Wild Card Certificate generation - and also provides a internally resolvable range of service names.
+For example: my registered Domain is "hml-lab.com" - for this lab - I use a "ping.hml-lab.com" subdomain for all the services.
+My HomeLab Router (OpenWRT) is configured to resolve all "*.ping.hml-lab.com" names to the Docker VM - and the Traefik Service then handles the routing.
+
+
+# Platform
+I used an Ubuntu Server 2026.04 LTS VM running on a VMWare on my Windows Laptop.
+* 8GB RAM
+* 300 GB VDisk
+* 4 CPU
+* Network : Used a "Bridged" Custom Network - connected  to Phyical LAN port on Laptop - this permits routing of traffic from my home LAN directly to VM. Configured with Static DHCP Assignment based on Mac Address via Home Router.
+
+## Network
+* Defined static DHCP Assignment for the Ubuntu VM on my home router
+* On my [Open WRT based Router](https://openwrt.org/docs/guide-user/base-system/dhcp_configuration#selective_dns_forwarding) - I was able to configure "wildcard" Domain routing for a subdomain on my Owned DNS Domain 
+    * Similar can be achieved using [Pi Hole service](https://dev.to/makewithyoshi/pi-hole-v6-setting-up-wildcard-domains-3pbe) if deployed in your HomeLab
+    * This will then have all traffic for my "ping.hml-lab.com" subdomain to be forwarded to the VM hosting the Traefik Proxy
+
+
+
+
 # Architectural Overview
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 9999}}}%%

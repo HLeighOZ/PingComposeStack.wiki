@@ -4,11 +4,19 @@ Our Traefik Docker deployment is configured using  a couple of Docker host base
 
 The Docker Host provided config is then mounted into the Traefik container via "volumes" mounts in the Docker Compose Service defintion for Traefik.
 
+## References:
+
+*   [Traefik Labs Documentation:](https://doc.traefik.io/traefik/setup/docker/) 
+
 # ./trafik/trafik.yml
 
 This is the base config file used to configure the listeners for the Traefik - and Certificate Resolver to be used to obtain a trusted signed Certificate via ACME.
 
 In addition - it configured the Traefik Dashboard and Docker integration for the "dynamic configuraiton of services and endpoints
+
+I have included both the "staging" and "Production"  URL's for Let's Encrypt - suggest using the "staging" URL on first deployment to ensure DNS Challenge works ok - before movinfg to PROD URL
+
+### TO-DO: Update email address in this file
 
 ```javascript
 global:
@@ -54,10 +62,10 @@ providers:
 certificatesResolvers:
   cloudflare:
     acme:
-      email: <YOUR_EMAIL_HERE?
+      email: <YOUR_EMAIL_HERE>
       storage: acme.json
-      caServer: https://acme-v02.api.letsencrypt.org/directory # prod (default)
-     # caServer: https://acme-staging-v02.api.letsencrypt.org/directory # staging
+     # caServer: https://acme-v02.api.letsencrypt.org/directory # prod (default)
+      caServer: https://acme-staging-v02.api.letsencrypt.org/directory # staging
       dnsChallenge:
         provider: cloudflare
         disablePropagationCheck: true # uncomment this if you have issues pulling certificates through cloudflare, By setting this flag to true disables the need to wait for the propagation of the TXT record to all authoritative name servers.
@@ -66,6 +74,12 @@ certificatesResolvers:
           - "1.1.1.1:53"
           - "1.0.0.1:53"
 ```
+
+# ./traefik/cf\_api\_token.txt
+
+This is the file used to provide the API Token for your DNS Provider so that ACME scripts via Let Encrypt can complete the DNS-01 Challenge to validate domain ownership.
+
+Will just contain the API Token Sting provided when you setup the  DNS RPvider access
 
 ## Setup Verification
 

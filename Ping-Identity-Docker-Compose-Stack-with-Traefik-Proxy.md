@@ -1,6 +1,6 @@
 Welcome to the PingComposeStack wiki!
 
-```mermaid
+```
 
 
 %%{init: {"flowchart": {"wrappingWidth": 9999}}}%%
@@ -31,3 +31,19 @@ graph TD
     pingaccess ---> |<b>Proxied Token Provider:<b>&lt;br/&gt;pf.ping.hml-lab.com:443 ➡️ pingfederate:9031|pingfederate
     pingfederate -->|<b>DataStore:</b>&lt;br/&gt;OauthClients&lt;br/&gt;User Auth| pingdirectory
 ```
+
+# References:
+
+YouTube :
+
+*   [Traefik 3 and FREE Wildcard Certificates with Docker](https://technotim.com/posts/traefik-3-docker-certificates/#cloudflare-api-token-secret)
+*   [Simple HTTPs for Docker](https://www.youtube.com/watch?v=-hfejNXqOzA) - [BoilerPlates](https://github.com/ChristianLempa/boilerplates) - [Templates](https://github.com/ChristianLempa/boilerplates-library/tree/main/compose/traefik)
+
+Traefik Documentation
+
+*   [Docker Setup](https://doc.traefik.io/traefik/setup/docker/) 
+
+Let's Encrypt 
+
+*   [How it works](https://letsencrypt.org/how-it-works/)
+*   [lego DNS Providers](https://github.com/go-acme/lego#dns-providers)

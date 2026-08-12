@@ -1,8 +1,6 @@
 Welcome to the PingComposeStack wiki!
 
-```
-
-
+```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 9999}}}%%
 graph TD
     Clients["🌐 &lt;br/&gt;<b>Browsers / Client tools</br> "]

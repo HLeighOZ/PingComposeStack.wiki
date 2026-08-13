@@ -1,6 +1,6 @@
 # Traefik Setup
 
-Our Traefik Docker deployment is configured using  a couple of Docker host based config files - and the "labels" added to each of the Docker Compose Stack Services that are deployed.
+Our Traefik Docker deployment is configured using a couple of Docker host based config files - and the "labels" added to each of the Docker Compose Stack Services that are deployed.
 
 The Docker Host provided config is then mounted into the Traefik container via "volumes" mounts in the Docker Compose Service defintion for Traefik.
 
@@ -8,7 +8,17 @@ The Docker Host provided config is then mounted into the Traefik container via "
 
 *   [Traefik Labs Documentation:](https://doc.traefik.io/traefik/setup/docker/)
 
-# ./trafik/trafik.yml
+# Dashboard Authentication
+Our deployment uses an environment variable "TRAEFIK_DASHBOARD_CREDENTIALS" to provide the user name and password used to authenticate via Basic Auth to the Traefik Dashboard.
+
+To set your required username and password - the "htpasswd" tool is used hash the credentials
+```shell
+$echo $(htpasswd -nbB admin 2FederateM0re) | sed -e s/\\$/\\$\\$/g'
+
+``` 
+This output is then included in the Global ".env" file for inclusion in the Compose deployment.
+
+# ./traefik/traefik.yml
 
 This is the base config file used to configure the listeners for the Traefik - and Certificate Resolver to be used to obtain a trusted signed Certificate via ACME.
 

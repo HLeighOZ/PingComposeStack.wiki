@@ -64,7 +64,7 @@ I used an Ubuntu Server 2026.04 LTS VM running on a VMWare on my Windows Laptop.
 *   [**How it works**](https://letsencrypt.org/how-it-works/)
 *   [**lego DNS Providers**](https://github.com/go-acme/lego#dns-providers)
 
-** Ping DEVOPS Images and Profiles
+**Ping DEVOPS Images and Profiles**
 
 *    [**Ping DevOps**](https://developer.pingidentity.com/devops/devops-landing-page.html)
 *    [**GitHub - Product Baseline Profiles**](https://github.com/pingidentity/pingidentity-server-profiles/tree/master/baseline)

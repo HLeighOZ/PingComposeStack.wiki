@@ -79,9 +79,16 @@ certificatesResolvers:
 
 # ./traefik/cf\_api\_token.txt
 
-This is the file used to provide the API Token for your DNS Provider so that ACME scripts via Let Encrypt can complete the DNS-01 Challenge to validate domain ownership.
+This is the file used to provide the API Token for the CLoudflare DNS Provider so that ACME scripts via Let Encrypt can complete the DNS-01 Challenge to validate domain ownership.
 
-Will just contain the API Token Sting provided when you setup the  DNS RPvider access
+Will just contain the API Token String provided when you setup the DNS Provider access token on your DNS Hosting service  
+eg For Cloudflare:
+
+*   [Cloudflare](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/)
+*   [lego](https://go-acme.github.io/lego/dns/cloudflare/#api-tokens)
+
+For other other DNS Providers - check on the file / env var requirements: [DNS Providers](https://go-acme.github.io/lego/dns/index.html)  
+Note that most DNS Providers can make use of Env VAR to provide an API Key - and these can be provided via mounted file with a "\_\\FILE"
 
 ## Setup Verification
 

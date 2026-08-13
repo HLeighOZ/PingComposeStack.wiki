@@ -81,8 +81,8 @@ graph TD
     pingfederate -->|<b>DataStore:</b>&lt;br/&gt;OauthClients&lt;br/&gt;User Auth| pingdirectory
 ```
 
-| Client DNS Host   |  Stack internal Service  | Ports &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   | Description     |  Sample URL |
-| ----------------- | ------------------------ | -------- | ---------------| ------------ |
+| Client DNS Host   |  Stack internal Service  | Ports⠀⠀⠀⠀⠀⠀⠀   | Description     |  Sample URL |
+| ----------------- | ------------------------ | : -------- | ---------------| ------------ |
 | traefik.<DNS_DOMAIN> | traefik               | 80, 443 | Traefik Dashboard and API | (https://traefik.ping.hml-lab.com/dashboard/) |
 | pd.<DNS_DOMAIN>      | traefik:443, <br/> pingdirectory:1636    | 443, <br/> 1636-> 1389 | PD Admin API via HTTPS <br/> LDAPS Terminated at Traefik, uses LDAP between traefik and PD  |(https://pd.ping.hml-lab.com/directory/v1/) |   
 

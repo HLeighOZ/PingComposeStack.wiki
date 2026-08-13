@@ -6,7 +6,7 @@ The Docker Host provided config is then mounted into the Traefik container via "
 
 ## References:
 
-*   [Traefik Labs Documentation:](https://doc.traefik.io/traefik/setup/docker/) 
+*   [Traefik Labs Documentation:](https://doc.traefik.io/traefik/setup/docker/)
 
 # ./trafik/trafik.yml
 
@@ -62,10 +62,12 @@ providers:
 certificatesResolvers:
   cloudflare:
     acme:
-      email: <YOUR_EMAIL_HERE>
+        # Provided from ENV VAR via .env file
+      # email: <YOUR_EMAIL_HERE>
       storage: acme.json
+      #   # Provided from ENV VAR via ".env" file
      # caServer: https://acme-v02.api.letsencrypt.org/directory # prod (default)
-      caServer: https://acme-staging-v02.api.letsencrypt.org/directory # staging
+     #  caServer: https://acme-staging-v02.api.letsencrypt.org/directory # staging
       dnsChallenge:
         provider: cloudflare
         disablePropagationCheck: true # uncomment this if you have issues pulling certificates through cloudflare, By setting this flag to true disables the need to wait for the propagation of the TXT record to all authoritative name servers.

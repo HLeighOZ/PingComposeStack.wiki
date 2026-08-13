@@ -12,11 +12,11 @@ The Docker Host provided config is then mounted into the Traefik container via "
 
 This is the base config file used to configure the listeners for the Traefik - and Certificate Resolver to be used to obtain a trusted signed Certificate via ACME.
 
-In addition - it configured the Traefik Dashboard and Docker integration for the "dynamic configuraiton of services and endpoints
+In addition - it configures the Traefik Dashboard and Docker integration for the "dynamic" configuration of services and endpoints
 
-I have included both the "staging" and "Production"  URL's for Let's Encrypt - suggest using the "staging" URL on first deployment to ensure DNS Challenge works ok - before movinfg to PROD URL
+### TO-DO: Update email address and caServer URL in the ".env" file as these have been removed from static yml configuration to ease deployment variables
 
-### TO-DO: Update email address in this file
+I have included both the "staging" and "Production"  URL's for Let's Encrypt - suggest using the "staging" URL on first deployment to ensure DNS Challenge works ok - before moving to PROD URL
 
 ```javascript
 global:
@@ -57,8 +57,7 @@ providers:
   docker:
     endpoint: "unix:///var/run/docker.sock"
     exposedByDefault: false
-  # file:
-  #   filename: /config.yml
+ 
 certificatesResolvers:
   cloudflare:
     acme:

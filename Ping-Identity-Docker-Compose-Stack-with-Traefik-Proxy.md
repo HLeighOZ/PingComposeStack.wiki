@@ -86,11 +86,13 @@ graph TD
 | Client DNS Host   |  Stack internal Service  | Ports⠀⠀⠀⠀⠀⠀⠀   | Description     |  Sample URL |
 | ----------------- | ------------------------ |  -------- | ---------------| ------------ |
 | traefik.<DNS_DOMAIN> | traefik               | 80, 443 | Traefik Dashboard and API |  (https://traefik.ping.hml-lab.com/dashboard/)  |
-| pd.<DNS_DOMAIN>      | traefik:443, <br/> pingdirectory:1636    | 443, <br/> 1636-> 1389 | PD Admin API via HTTPS <br/> LDAPS Terminated at Traefik, uses LDAP between traefik and PD  | (https://pd.ping.hml-lab.com/directory/v1/)  |   
+| pd.<DNS_DOMAIN>      | traefik:443, <br/> pingdirectory:1389    | 443, <br/> 1636-> 1389 | PD Admin API via HTTPS <br/> LDAPS Terminated at Traefik, uses LDAP between traefik and PD  | (https://pd.ping.hml-lab.com/directory/v1/)  |   
 | pdc.<DNS_DOMAIN>     | pingdataconsole       | 443 -> 1443 | Ping Data Console for managing PingDirectory instance | (https://pdc.ping.hml-lab.com/console/signin) | 
 | pa-admin.<DNS_DOMAIN>| pingaccess            | 443 -> 9000 | Ping Access Admin UI | (https://pa-admin.ping.hml-lab.com/)|
 | pa.<DNS_DOMAIN>      | pingaccess            | 443 -> 3000 | Ping Access Engine | (https://pa.ping.hml-lab.com/pa/heartbeat.ping) |
 | <APP_PUBLIC_HOSTNAME> | pingaccess <br/> echo_server | 443 -> 80 | Used as HTTP Dumper for Requests via Ping Access |  (https://myapp.ping.hml-lab.com/anything/get) <br/> (https://myapp.ping.hml-lab.com/secure/something) - requires Oauth Token |
+| pf-admin.<DNS_DOMAIN> | pingfederate-admin | 443 -> 9999 | Ping Federate Admin Console UI and Admin API | (https://pf-admin.ping.hml-lab.com/pf-admin-api/api-docs/) <br/> (https://pf-admin.ping.hml-lab.com/pf/heartbeat.ping) |
+| pf.<DNS_DOMAIN> | pingfederate | 443 -> 9031 | Ping Federate Engine | (https://pf.ping.hml-lab.com/pf/heartbeat.ping)|
 
 
 

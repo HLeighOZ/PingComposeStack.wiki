@@ -89,6 +89,18 @@ eg For Cloudflare:
 For other other DNS Providers - check on the file / env var requirements: [DNS Providers](https://go-acme.github.io/lego/dns/index.html)  
 Note that most DNS Providers can make use of Env VAR to provide an API Key - and these can be provided via mounted file with a "\_FILE"
 
+
+# ./traefik/acme.json
+This is the file that Traefik will store the Let Encrypt generated wildcard certificate into.  This file needs to be empty when Traefik is started - with specific permissions set.
+
+```
+touch acme.json
+chmod 600 acme.json
+```
+As this file is mounted into the traefik container as read-writeable - it provides the ability for local verification of the certificate generation
+
+**NOTE:** When you change the "caServer" from "staging" to "Prod" Let's Encrypt servers - you will need to stop traefik container - and empty this file so that existing certificate contained is not simply re-used - emptying the file force the Traefik to re-generate the required certificate.
+
 ## Setup Verification
 
 ### http Routers

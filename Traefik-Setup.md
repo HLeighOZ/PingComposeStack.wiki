@@ -88,7 +88,7 @@ eg For Cloudflare:
 *   [lego](https://go-acme.github.io/lego/dns/cloudflare/#api-tokens)
 
 For other other DNS Providers - check on the file / env var requirements: [DNS Providers](https://go-acme.github.io/lego/dns/index.html)  
-Note that most DNS Providers can make use of Env VAR to provide an API Key - and these can be provided via mounted file with a "\_\\FILE"
+Note that most DNS Providers can make use of Env VAR to provide an API Key - and these can be provided via mounted file with a "\_FILE"
 
 ## Setup Verification
 

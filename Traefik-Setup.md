@@ -78,7 +78,7 @@ certificatesResolvers:
 
 # ./traefik/cf\_api\_token.txt
 
-This is the file used to provide the API Token for the CLoudflare DNS Provider so that ACME scripts via Let Encrypt can complete the DNS-01 Challenge to validate domain ownership.
+This is the file used to provide the API Token for the Cloudflare DNS Provider so that ACME scripts via Let Encrypt can complete the DNS-01 Challenge to validate domain ownership.
 
 Will just contain the API Token String provided when you setup the DNS Provider access token on your DNS Hosting service  
 eg For Cloudflare:
@@ -87,7 +87,7 @@ eg For Cloudflare:
 *   [lego](https://go-acme.github.io/lego/dns/cloudflare/#api-tokens)
 
 For other other DNS Providers - check on the file / env var requirements: [DNS Providers](https://go-acme.github.io/lego/dns/index.html)  
-Note that most DNS Providers can make use of Env VAR to provide an API Key - and these can be provided via mounted file with a "\_FILE"
+Note that most DNS Providers can make use of Env Vars to provide an API Key or token credentials - and these can be provided via mounted file with a "\_FILE" suffix
 
 
 # ./traefik/acme.json
@@ -99,7 +99,7 @@ chmod 600 acme.json
 ```
 As this file is mounted into the traefik container as read-writeable - it provides the ability for local verification of the certificate generation
 
-**NOTE:** When you change the "caServer" from "staging" to "Prod" Let's Encrypt servers - you will need to stop traefik container - and empty this file so that existing certificate contained is not simply re-used - emptying the file force the Traefik to re-generate the required certificate.
+**NOTE:** When you change the "caServer" from "staging" to "Prod" Let's Encrypt servers - you will need to stop Traefik container - and empty this file so that existing certificate contained is not simply re-used - emptying the file force the Traefik to re-generate the required certificate.
 
 ## Setup Verification
 

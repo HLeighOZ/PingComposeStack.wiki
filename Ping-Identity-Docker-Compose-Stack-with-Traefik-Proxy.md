@@ -41,9 +41,9 @@ I used an Ubuntu Server 2026.04 LTS VM running on a VMWare on my Windows Laptop.
 
 ## Network
 * Defined static DHCP Assignment for the Ubuntu VM on my home router
-* On my [Open WRT based Router](https://openwrt.org/docs/guide-user/base-system/dhcp_configuration#selective_dns_forwarding) - I was able to configure "wildcard" Domain routing for a subdomain on my Owned DNS Domain 
+* On my [Open WRT based Router](https://openwrt.org/docs/guide-user/base-system/dhcp_configuration#selective_dns_forwarding) - I was able to configure "wildcard" subdomain Domain routing for a subdomain on my Owned DNS Domain 
     * Similar can be achieved using [Pi Hole service](https://dev.to/makewithyoshi/pi-hole-v6-setting-up-wildcard-domains-3pbe) if deployed in your HomeLab
-    * This will then have all traffic for my "ping.hml-lab.com" subdomain to be forwarded to the VM hosting the Traefik Proxy
+    * This will then have all traffic for my "ping.hml-lab.com" subdomain to be forwarded to the VM hosting the Traefik Proxy and the rest of the "stack"
 
 
 
@@ -85,8 +85,14 @@ graph TD
 
 | Client DNS Host   |  Stack internal Service  | Ports⠀⠀⠀⠀⠀⠀⠀   | Description     |  Sample URL |
 | ----------------- | ------------------------ |  -------- | ---------------| ------------ |
-| traefik.<DNS_DOMAIN> | traefik               | 80, 443 | Traefik Dashboard and API |  <nobr> (https://traefik.ping.hml-lab.com/dashboard/)  </nobr>|
-| pd.<DNS_DOMAIN>      | traefik:443, <br/> pingdirectory:1636    | 443, <br/> 1636-> 1389 | PD Admin API via HTTPS <br/> LDAPS Terminated at Traefik, uses LDAP between traefik and PD  | <nobr>(https://pd.ping.hml-lab.com/directory/v1/)  </nobr>|   
+| traefik.<DNS_DOMAIN> | traefik               | 80, 443 | Traefik Dashboard and API |  (https://traefik.ping.hml-lab.com/dashboard/)  |
+| pd.<DNS_DOMAIN>      | traefik:443, <br/> pingdirectory:1636    | 443, <br/> 1636-> 1389 | PD Admin API via HTTPS <br/> LDAPS Terminated at Traefik, uses LDAP between traefik and PD  | (https://pd.ping.hml-lab.com/directory/v1/)  |   
+| pdc.<DNS_DOMAIN>     | pingdataconsole       | 443 -> 1443 | Ping Data Console for managing PingDirectory instance | (https://pdc.ping.hml-lab.com/console/signin) | 
+| pa-admin.<DNS_DOMAIN>| pingaccess            | 443 -> 9000 | Ping Access Admin UI | (https://pa-admin.ping.hml-lab.com/)|
+| pa.<DNS_DOMAIN>      | pingaccess            | 443 -> 3000 | Ping Access Engine | (https://pa.ping.hml-lab.com/pa/heartbeat.ping) |
+| <APP_PUBLIC_HOSTNAME> | pingaccess <br/> echo_server | 443 -> 80 | Used as HTTP Dumper for Requests via Ping Access |  (https://myapp.ping.hml-lab.com/anything/get) <br/> (https://myapp.ping.hml-lab.com/secure/something) - requires Oauth Token |
+
+
 
 </div>
 

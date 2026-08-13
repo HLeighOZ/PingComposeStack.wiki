@@ -84,7 +84,7 @@ graph TD
 | Client DNS Host   |  Stack internal Service  | Ports    | Description     |  Sample URL |
 | ----------------- | ------------------------ | -------- | ---------------| ------------ |
 | traefik.<DNS_DOMAIN> | traefik               | 80, 443 | Traefik Dashboard and API | (https://traefik.ping.hml-lab.com/dashboard/) |
-| pd.<DNS_DOMAIN>      | traefik:443, pingdirectory:1636    | 443, 1636-> 1389 | Pd Admin API via HTTPS </br/>  |(https://pd.ping.hml-lab.com/directory/v1/) |   
+| pd.<DNS_DOMAIN>      | traefik:443, <br/> pingdirectory:1636    | 443, <br/> 1636-> 1389 | Pd Admin API via HTTPS <br/>  |(https://pd.ping.hml-lab.com/directory/v1/) |   
 
 
 

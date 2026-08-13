@@ -13,7 +13,7 @@ Our deployment uses an environment variable "TRAEFIK_DASHBOARD_CREDENTIALS" to p
 
 To set your required username and password - the "htpasswd" tool is used hash the credentials
 ```shell
-$echo $(htpasswd -nbB admin 2FederateM0re) | sed -e s/\\$/\\$\\$/g'
+$ > echo $(htpasswd -nbB admin 2FederateM0re) | sed -e s/\\$/\\$\\$/g'
 
 ``` 
 This output is then included in the Global ".env" file for inclusion in the Compose deployment.

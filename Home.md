@@ -6,10 +6,15 @@ The idea behind this lab note is to provide some guidance on setting up a Docker
 * Ping Directory
 * Ping Access
 
-Included in the stack is a deployment of Traefik - that will be be used for two purposes: 
+Included in the stack is a deployment of Traefik - that with all of the "backend" configured to provide some sample configurations: 
 * Provide Reverse Proxy for 3 x Ping Products - and LDAPS Passthrough to LDAP using Trusted WildCard Certificate
 * Provide a single Trusted wild card Certificate for Web and LDAP Access via Let Encrypt 
 * Traefik to be configured with Docker Dynamic Discovery - making use of “labels” provided on each backend Ping Service
+* Ping Access configured with 3 x "Applications":
+   * "anything" - an unsecured "Application" that simply forwards to the backend "HTTP Echo" service that response with the Request - including headers
+   * "secure" - an OAuth secured Application that hands off to PingFederate for authentication and Token Providing
+   * "PingDirectory REST API" - which Ping Access provides Authentication credentials when forwarding to the Site on the PingDirectory container
+
 
 # What do I use it for ?
 As this solution includes:

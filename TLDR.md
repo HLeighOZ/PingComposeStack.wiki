@@ -138,7 +138,8 @@ Ensure correct permissions are assigned : `chmod 600 acme.json`
 
 ### ./traefik/cf_api_token.txt
 If using Cloudflare as DNS Hosting - paste your API Token into this file.
-For other DNS PRoviders - refer to [Traefik setup](Traefik-Setup#traefikcf_api_tokentxt)
+For other DNS Providers - refer to [Traefik setup](Traefik-Setup#traefikcf_api_tokentxt)
+
 
 
 docker stats --no-stream   --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.NetIO}}\t{{.BlockIO}}"

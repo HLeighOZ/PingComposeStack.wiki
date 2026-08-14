@@ -140,6 +140,12 @@ Ensure correct permissions are assigned : `chmod 600 acme.json`
 If using Cloudflare as DNS Hosting - paste your API Token into this file.
 For other DNS Providers - refer to [Traefik setup](Traefik-Setup#traefikcf_api_tokentxt)
 
-
+### ./traefik/traefik.yml
+If not using Cloudflare - change the "provider" for the DNS Challenge here:
+```shell
+  dnsChallenge:
+        provider: cloudflare
+```
+[Let's Encrypt Provider and credential details](https://doc.traefik.io/traefik/v1.7/configuration/acme/#provider)
 
 docker stats --no-stream   --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.NetIO}}\t{{.BlockIO}}"

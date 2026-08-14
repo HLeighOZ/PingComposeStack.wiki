@@ -41,6 +41,9 @@ $ getent ahosts somethingelse.ping.hml-lab.com
 
 
 ## Install Docker - and additional applications required on VM
+
+ Now the plumbing is installed - let's move on to getting Docker setup - together with other tooling that we need.
+
 reference: [Docker on Ubuntu](https://docs.docker.com/engine/install/ubuntu/)
 
 ```shell
@@ -68,8 +71,37 @@ sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin dock
 #
 sudo apt install apache2-utils  # htpasswd for generating Dashboard Credentials
 sudo apt install ldap-utils  # ldapsearch for testing PD LDAPS
+sudo apt install tree 
 ```
 
+## Clone this Repo for to Ubuntu VM
+Create the Solution Project Directory - and clone this repo into it
+
+```shell
+cd ~
+mkdir project
+git clone https://github.com/HLeighOZ/PingComposeStack.git project
+
+```
+### Validate Project directory contents:
+```shell
+$ > cd project
+$ > tree -L2
+.
+├── docker-compose.yaml
+├── LICENSE
+├── ping
+│   └── devops-crds.env
+├── profiles
+│   ├── pingaccess
+│   ├── pingdirectory
+│   └── pingfederate
+├── README.md
+└── traefik
+    ├── acme.json
+    ├── cf_api_token.txt
+    └── traefik.yml
+```
 
 
 

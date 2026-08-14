@@ -146,6 +146,8 @@ If not using Cloudflare - change the "provider" for the DNS Challenge here:
   dnsChallenge:
         provider: cloudflare
 ```
-[Let's Encrypt Provider and credential details](https://doc.traefik.io/traefik/v1.7/configuration/acme/#provider)
+[Let's Encrypt Provider and credential details](https://go-acme.github.io/lego/dns/)
+
+
 
 docker stats --no-stream   --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.NetIO}}\t{{.BlockIO}}"

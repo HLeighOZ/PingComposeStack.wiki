@@ -1,12 +1,12 @@
 ![Complete Ping Identity Docker Compose Stack](Docker-compose-stack-Ping.png)
 
 # Introduction
-The idea behind this lab note is to provide some guidance on setting up a Docker Compose Stack including 3 x Ping Identity Products:
+The idea behind this repo and wiki is to provide some guidance on setting up a Docker Compose Stack including 3 x Ping Identity Products:
 * Ping Federate
 * Ping Directory
 * Ping Access
 
-Included in the stack is a deployment of Traefik - that with all of the "backend" configured to provide some sample configurations: 
+Included in the stack is a deployment of Traefik - that with all of the "backends" configured to provide some sample configurations: 
 * Provide Reverse Proxy for 3 x Ping Products - and LDAPS Passthrough to LDAP using Trusted WildCard Certificate
 * Provide a single Trusted wild card Certificate for Web and LDAP Access via Let Encrypt 
 * Traefik to be configured with Docker Dynamic Discovery - making use of “labels” provided on each backend Ping Service
@@ -20,10 +20,11 @@ Included in the stack is a deployment of Traefik - that with all of the "backend
 As this solution includes:
 *  A general Reverse Proxy (Traefik) - concepts that are used in Kubernetes for Ingress and Gateway API apply to both platforms.
 *  A Ping Access secured Gateway for controlling access to Web Applications and API's via standard OAuth Token and Web Sessions for SSO
-*  Ping Federate - provides federation and identity bridge for user authentication and standard based SSO
+*  Ping Federate - provides federation and identity bridge with Oauth for user authentication and standard based SSO. 
+    *  The PingFederate deployment includes the [OauthPlayground v6.0](https://docs.pingidentity.com/pingfederate/13.1/developers_reference_guide/pf_oauth_playground.html) in the profile.
 *  Ping Directory - LDAP Directory used to provide Identity authorisation source - as well as configured as external data store for Ping Federate OAuth Client, Grants and Persistent Sessions
 
-So - if you're starting out - looking for a simple - preconfigure LAB to explore these Identity technologies - or looking to setup a POC Platform for investigation into specific setup scenario with Ping Identity Products.
+So - if you're starting out - looking for a simple - preconfigured LAB to explore these Identity technologies - or looking to setup a POC Platform for investigation into specific setup scenario with Ping Identity Products.
 In addition - as this is deployed using Ping's DEVOPS techniques - it can be used as a platform for learning and testing DEVOPS deployment scenario.
 
 # Key DNS Requirement:

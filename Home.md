@@ -1,4 +1,4 @@
-Welcome to the PingComposeStack wiki!
+![Complete Ping Identity Docker Compose Stack](Docker-compose-stack-Ping.png)
 
 # Introduction
 The idea behind this lab note is to provide some guidance on setting up a Docker Compose Stack including 3 x Ping Identity Products:

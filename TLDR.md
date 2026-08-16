@@ -1,4 +1,4 @@
-# TLDR  
+# In simple terms - what do you need to do to setup and deploy this Docker Stack
 
 Simple listing of instructions to get this Solution Docker compose stack deployed
 
@@ -148,6 +148,17 @@ If not using Cloudflare - change the "provider" for the DNS Challenge here:
 ```
 [Let's Encrypt Provider and credential details](https://go-acme.github.io/lego/dns/)
 
+# Deploy the Stack
+Should now be ready to deploy the stack into Docker
 
+You have provide your configuration specifics - the docker-compose.yaml included in the Repo is generic - referencing the .env files you have updated
 
+```shell
+cd project
+docker compose up -d
+```
+## Validating Deployment
+docker compose watch 
+docker compose stats
+docker compose up -d && docker compose logs -f --tail=100
 docker stats --no-stream   --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.NetIO}}\t{{.BlockIO}}"

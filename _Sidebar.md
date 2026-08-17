@@ -6,6 +6,6 @@
    * [Clone Repo](TLDR#clone-this-repo-for-to-ubuntu-vm)
    * [Update configuration specifics](TLDR#update-with-your-configuration-specifics)
    * [Deploy the Stack](TLDR#deploy-the-stack)
-   * [Validating Deployment(TLDR#Validating Deployment)]
+   * [Validating Deployment(TLDR#Validating-Deployment)]
 * [[Traefik Setup]]
 * [[Ping Stack]]

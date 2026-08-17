@@ -158,7 +158,38 @@ cd project
 docker compose up -d
 ```
 ## Validating Deployment
-docker compose watch 
-docker compose stats
-docker compose up -d && docker compose logs -f --tail=100
+
+### Container Status
+View status of deployed containers
+```shell
+CONTAINER ID   IMAGE                          COMMAND                  CREATED        STATUS                  PORTS                                                                                                                   NAMES
+76677fab036b   pingidentity/pingaccess        "./bootstrap.sh wait…"   17 hours ago   Up 17 hours (healthy)   1443/tcp, 3000/tcp, 9000/tcp                                                                                            pingaccess
+d8a806e1ded8   ealen/echo-server:0.9.2        "node webserver"         17 hours ago   Up 17 hours                                                                                                                                     echo-server
+55053fa2ff5c   pingidentity/pingfederate      "./bootstrap.sh wait…"   23 hours ago   Up 23 hours (healthy)   9031/tcp, 9999/tcp                                                                                                      traefik-ping-pingfederate-1
+069fdd034a89   pingidentity/pingfederate      "./bootstrap.sh wait…"   23 hours ago   Up 23 hours (healthy)   9031/tcp, 9999/tcp                                                                                                      traefik-ping-pingfederate-2
+9183116fc484   pingidentity/pingfederate      "./bootstrap.sh wait…"   23 hours ago   Up 23 hours (healthy)   9031/tcp, 9999/tcp                                                                                                      pingfederate-admin
+c63de03ea510   traefik:v3.7.10                "/entrypoint.sh trae…"   23 hours ago   Up 23 hours             0.0.0.0:80->80/tcp, [::]:80->80/tcp, 0.0.0.0:443->443/tcp, [::]:443->443/tcp, 0.0.0.0:636->636/tcp, [::]:636->636/tcp   traefik
+a44274a7da7a   pingidentity/pingdirectory     "./bootstrap.sh star…"   23 hours ago   Up 23 hours (healthy)   1389/tcp, 1443/tcp, 1636/tcp, 1689/tcp                                                                                  pingdirectory
+```
+
+### Start stack and monitor logs
+Redirect Container logs to terminal session - as well as local file for troubleshooting
+```shell
+docker compose up -d && docker compose logs -f --tail=100 | tee stackstart.log
+
+```
+
+### Deployment Resources
+Illustrative resources used by this Compose Stack
+```shell
 docker stats --no-stream   --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.NetIO}}\t{{.BlockIO}}"
+NAME                          CPU %     MEM USAGE / LIMIT     NET I/O           BLOCK I/O
+pingaccess                    0.60%     876.7MiB / 7.204GiB   37.6kB / 15.4kB   787MB / 1.04GB
+echo-server                   0.00%     9.598MiB / 7.204GiB   16.6kB / 24.1kB   123MB / 11.8MB
+traefik-ping-pingfederate-1   0.74%     549.8MiB / 7.204GiB   36.5MB / 15.5MB   4.19GB / 5.25GB
+traefik-ping-pingfederate-2   0.71%     534.5MiB / 7.204GiB   36.5MB / 16.8MB   1.49GB / 2.29GB
+pingfederate-admin            0.77%     775.6MiB / 7.204GiB   17.6MB / 85.6MB   2.3GB / 3.32GB
+traefik                       0.09%     24.2MiB / 7.204GiB    46.5MB / 47.1MB   835MB / 15.3MB
+pingdirectory                 2.57%     623.3MiB / 7.204GiB   17.2MB / 9.75MB   2.25GB / 3.13GB
+pingdataconsole               0.20%     498.6MiB / 7.204GiB   1.61MB / 10.2MB   2.08GB / 1.74GB
+```

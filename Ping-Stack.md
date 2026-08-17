@@ -23,7 +23,7 @@ All of the 3 Ping Identity Products have been deployed using a common Operating 
  ## PingDirectory
  * Both HTTP (1443) and LDAP (1389) Exposed via Traefik on 443 / 1636
  * No Console UI - use PingDataConsole
- * Sample 1000 users ("autogen.user.X") created in the ["ou-autogen,ou=people,dc=example,dc=com"](../blob/main/profiles/pingdirectory/pd.profile/ldif/userRoot/11-autogen-users.template.subst) Context - all with password "2FederateM0re" - contolled via "MAKELDIF_USERS" env var
+ * Sample 1000 users ("autogen.user.X") created in the ["ou-autogen,ou=people,dc=example,dc=com"](../blob/main/profiles/pingdirectory/pd.profile/ldif/userRoot/11-autogen-users.template.subst) Context - all with password "2FederateM0re" - controlled via "MAKELDIF_USERS" env var
  * 5 x [additional users](../blob/main/profiles/pingdirectory/pd.profile/ldif/userRoot/10-users.ldif) (user.0 - 4) are created in the "ou=People,dc=example,dc=com" context - also with default password "2FederateM0re"
  * The same LDIF File in the Profile creates 3 x PingFederate Admin accounts that can be used when the PingFederate is configured to perform [LDAP Authentication for the Admin Console] (https://docs.pingidentity.com/pingfederate/13.1/developers_reference_guide/pf_enable_ldap_authen.html)
     * This will require updating the PingFederate configuration via the "PF_RUN_PF_CONSOLE_AUTHENTICATION" environment variable being set to "LDAP" and the appropriate "PF_LDAP_XXX" Env Vars as per the example [ENV-CONFIG Profile](https://github.com/pingidentity/pingidentity-server-profiles/blob/master/baseline/pingfederate-env-config/env_vars#L55-L66)

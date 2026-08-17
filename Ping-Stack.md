@@ -100,7 +100,7 @@ Majority of PingFederate Configuraiton provided via custom ["data.json.subst"](.
     * "pingdirectory_rest_api" : forwards requests to "/directory/v1" to PingDirectory:1443 with PA Provided Basic Auth.
 
 ## Echo-Server
-This simple HTTP Service container just responds with the content of the incoming request.
+This simple [HTTP Service container](https://hub.docker.com/r/ealen/echo-server) just replicates the content of the incoming request into it's response.
 
 * Can be used to debug the PA content in the request forwarded or Traefik Headers being added to a request.
 * Configure both as the "catch-all" for Traefik requests for which it does not have a registered hostname

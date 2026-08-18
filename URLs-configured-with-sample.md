@@ -265,6 +265,120 @@ curl -sL -u "administrator:2FederateM0re" -H "X-Xsrf-Header: PingAccess" https:/
 "pingdirectory_rest_api","","/directory/v1","Site"
 "dump-secure","Test Token","/secure","Site"
 ```
+# Service: PingAccess Engine
+## URL
+* https://pa.ping.hml-lab.com (direct via Traefik)
+* https://myapp.ping.hml-lab.com/*  (via PingAccess)
+## Description
+Can connect either:
+* using "pa" Host - only heartbeat is available
+* using "myapp" host - then "Application configured in PA are available
+## Credentials
+Depends on resource requested eg "/secure"
+## Expected Output
+```shell
+curl -sL  https://pa.ping.hml-lab.com
+<!DOCTYPE html>
+
+
+<!-- template name: general.error.page.template.html -->
+```
+Engine Heartbeat
+```shell
+ curl -sL  https://pa.ping.hml-lab.com/pa/heartbeat.ping
+
+{
+    "template.version": "0.1.T",
+    "cpu.load": 2.36 ,
+    "total.jvm.memory": 515899392 ,
+    "free.jvm.memory": 130678952 ,
+    "used.jvm.memory": 385220440 ,
+    "total.physical.system.memory": 7734947840 ,
+    "total.free.physical.system.memory": 590995456 ,
+    "total.used.physical.system.memory": 7143952384 ,
+    "number.of.cpus": 4 ,
+    "hostname": "pingaccess",
+    "open.client.connections": 1 ,
+    "number.of.applications": 3 ,
+    "number.of.virtual.hosts": 3 ,
+    "last.refresh.time": "2026-08-17T05:53:36.869Z"
+
+```
+Access any unsecured context (/anything )
+```shell
+ curl -sL https://myapp.ping.hml-lab.com/anything/somethingelse?withsomeparam | jq
+{
+  "host": {
+    "hostname": "echo-server",
+    "ip": "::ffff:172.19.0.2",
+    "ips": []
+  },
+  "http": {
+    "method": "GET",
+    "baseUrl": "",
+    "originalUrl": "/anything/somethingelse?withsomeparam",
+    "protocol": "http"
+  },
+  "request": {
+    "params": {
+      "0": "/anything/somethingelse"
+    },
+    "query": {
+      "withsomeparam": ""
+    },
+    "cookies": {},
+    "body": {},
+    "headers": {
+      "host": "echo-server:80",
+      "user-agent": "curl/8.18.0",
+      "accept": "*/*",
+      "x-forwarded-for": "192.168.20.141, 172.19.0.3",
+      "x-forwarded-host": "myapp.ping.hml-lab.com",
+      "x-forwarded-port": "443",
+      "x-forwarded-proto": "https",
+      "x-forwarded-server": "c63de03ea510",
+      "x-real-ip": "192.168.20.141",
+      "accept-encoding": "gzip"
+    }
+  },
+  "environment": {
+    "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "HOSTNAME": "d8a806e1ded8",
+    "NODE_VERSION": "20.11.0",
+    "YARN_VERSION": "1.22.19",
+    "HOME": "/root"
+  }
+}
+
+```
+Attempt to access "/secure" Application - requires Oauth - hence redirects to PF
+```shell
+curl -sL https://myapp.ping.hml-lab.com/secure/somethingelse?withsomeparam 
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Click Provider Link</title>
+  <meta charset="UTF-8">
+  <link rel="shortcut icon" href="/pa/favicon.ico"/>
+  <script type="text/javascript" nonce='ZdtWrljt7juEYmdy'>
+    function navigate() {
+        window.location = 'https:\/\/pf.ping.hml\-lab.com\/as\/authorization.oauth2?response_type=code\x26code_challenge=t4i9tTyUNIK\-PPfKymmNZByTP98S79SFzHWC2TNY9DA\x26code_challenge_method=S256\x26client_id=pingaccessAc\x26redirect_uri=https%3A%2F%2Fmyapp.ping.hml\-lab.com%2Fpa%2Foidc%2Fcb\x26state=eyJ6aXAiOiJERUYiLCJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2Iiwia2lkIjoibW9wNjJTaXg5THltQW4yTlNjTE5zejhITlJsUEJTYlAydEhoaFRUQ1VpSSIsInN1ZmZpeCI6Ik5VcEluMC4xNzg3MDM0MTExIn0..Y3zTcbsiU11lbM7AxK3lbQ.5IjjjO1nasTD8b3qe3zpgpDf7W18K0IOA5_bSLrXgn7ejYk55I4ccnL1Y9wo3pLfyMmKv1HaUfmhy7nrWY0qfxGovvq4mox24bckWxm2WvI6dPoLxxiRq_zWcYVkYskpTblMrMdQ0ipuybCBvRySzPB6mBruZ2JsmlDKf7RQOzUFNaDPqs1TE6G55LdS99fW.g4jseg7h584j5QwSkAx40g\x26nonce=PVJviswQc8lX8CGhe4KR1qTQsL536dcHMCOWqWvLxK0\x26scope=openid%20address%20email%20phone%20profile\x26vnd_pi_requested_resource=https%3A%2F%2Fmyapp.ping.hml\-lab.com%2Fsecure%2Fsomethingelse%3Fwithsomeparam\x26vnd_pi_application_name=dump\-secure';
+    }
+    window.addEventListener('load', function () {
+        navigate();
+    });
+  </script>
+</head>
+<body>
+<noscript>
+  <p>
+    <strong>Note: </strong>Since your browser does not support JavaScript, you must click the Provider link to proceed.
+  </p>
+  <a href="https://pf.ping.hml-lab.com/as/authorization.oauth2?response_type=code&amp;code_challenge=t4i9tTyUNIK-PPfKymmNZByTP98S79SFzHWC2TNY9DA&amp;code_challenge_method=S256&amp;client_id=pingaccessAc&amp;redirect_uri=https%3A%2F%2Fmyapp.ping.hml-lab.com%2Fpa%2Foidc%2Fcb&amp;state=eyJ6aXAiOiJERUYiLCJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2Iiwia2lkIjoibW9wNjJTaXg5THltQW4yTlNjTE5zejhITlJsUEJTYlAydEhoaFRUQ1VpSSIsInN1ZmZpeCI6Ik5VcEluMC4xNzg3MDM0MTExIn0..Y3zTcbsiU11lbM7AxK3lbQ.5IjjjO1nasTD8b3qe3zpgpDf7W18K0IOA5_bSLrXgn7ejYk55I4ccnL1Y9wo3pLfyMmKv1HaUfmhy7nrWY0qfxGovvq4mox24bckWxm2WvI6dPoLxxiRq_zWcYVkYskpTblMrMdQ0ipuybCBvRySzPB6mBruZ2JsmlDKf7RQOzUFNaDPqs1TE6G55LdS99fW.g4jseg7h584j5QwSkAx40g&amp;nonce=PVJviswQc8lX8CGhe4KR1qTQsL536dcHMCOWqWvLxK0&amp;scope=openid%20address%20email%20phone%20profile&amp;vnd_pi_requested_resource=https%3A%2F%2Fmyapp.ping.hml-lab.com%2Fsecure%2Fsomethingelse%3Fwithsomeparam&amp;vnd_pi_application_name=dump-secure">Provider</a>
+</noscript>
+</body>
+```
+
 # Service: PingDirectory - HTTP
 ## URL
 * https://pd.ping.hml-lab.com/directory/v1/  (direct via Traefik)
@@ -278,3 +392,19 @@ via Traefik - will require Basic Auth :
 `Administrator / 2FederateM0re`
 ## Expected Output
 ```shell
+```
+
+# Service: PingDirectory - HTTP
+## URL
+* https://pd.ping.hml-lab.com/directory/v1/  (direct via Traefik)
+* https://myapp.ping.hml-lab.com/directory/v1/  (via PingAccess)
+## Description
+Can connect either:
+* Directly through traefik to pingdirectory using Traefik for HTTP Termination
+* or via PingAccess "Application" which provides authentication
+## Credentials
+via Traefik - will require Basic Auth : 
+`Administrator / 2FederateM0re`
+## Expected Output
+```shell
+```

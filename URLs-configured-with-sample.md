@@ -1,6 +1,6 @@
-[!NOTE]
-* Throughout this document - I have used my deployed "stack subdomain" of "ping.hml-lab.com" - in your deployment - this should be replaced by your own subdomain
-* curl examples use "-sL" to run in silent mode - not displaying progress - and following redirects
+> [!NOTE]
+> * Throughout this document - I have used my deployed "stack subdomain" of "ping.hml-lab.com" - in your deployment - this should be replaced by your own subdomain
+> * curl examples use "-sL" to run in silent mode - not displaying progress - and following redirects
 
 
 # Service: Traefik

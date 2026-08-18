@@ -87,7 +87,7 @@ n/a
   }
 }
 ```
-# Service: PingDirectory
+# Service: PingDirectory - HTTP
 ## URL
 * https://pd.ping.hml-lab.com/directory/v1/  (direct via Traefik)
 * https://myapp.ping.hml-lab.com/directory/v1/  (via PingAccess)
@@ -162,3 +162,119 @@ via Traefik - will require Basic Auth :
 }
 
 ```
+
+# Service: PingDirectory - LDAPS
+## URL
+* ldaps://ping.hml-lab.com:636  (via Traefik LDAPS Router)
+
+## Description
+LDAPS Access to PD via Traefik LDAPS Router.
+* Uses trusted Wildcard Cert 
+> [!NOTE]
+> no hostname required - any LDAPS (636) request reaching Traefik IP Address is forwarded to PingDirectory (1636)
+
+## Credentials
+`cn=administrator:2FederateM0re`
+## Expected Output
+```shell
+curl -u "cn=administrator:2FederateM0re" ldaps://ping.hml-lab.com:636/dc=example,dc=com?hasSubordinates,objectClass?one?(objectClass=*)
+DN: ou=people,dc=example,dc=com
+        objectClass: top
+        objectClass: organizationalUnit
+
+
+DN: ou=Groups,dc=example,dc=com
+        objectClass: top
+        objectClass: organizationalUnit
+
+
+DN: ou=consents,dc=example,dc=com
+        objectClass: top
+        objectClass: organizationalUnit
+
+
+DN: ou=oauthClients,dc=example,dc=com
+        objectClass: top
+        objectClass: organizationalUnit
+
+
+DN: ou=grants,dc=example,dc=com
+        objectClass: top
+        objectClass: organizationalUnit
+
+
+DN: ou=sessions,dc=example,dc=com
+        objectClass: top
+        objectClass: organizationalUnit
+
+```
+# Service: PingDataConsole
+## URL
+* https://pdc.ping.hml-lab.com/ (direct via Traefik)
+## Description
+PingDataConsole UI for managing PingDirectory configuration
+## Credentials
+Should be pre-applied via Profile (application.yml.subst)[../blob/main/profiles/pingdataconsole/instance/webapps/console/WEB-INF/classes/application.yml.subst#L32-L35]
+
+![PingDataConsole Signin](pd-login.png)
+
+`ldaps://pingdirectory:1636 / Administrator / 2FederateM0re`
+## Expected Output
+[PingDirectory Admin Console](https://docs.pingidentity.com/pingdirectory/11.1/pingdirectory_server_administration_guide/_images/admin-console-show-all-config.png) 
+
+# Service: PingAccess Admin - HTTPS
+## URL
+* https://pa-admin.ping.hml-lab.com/
+* https://pa-admin.ping.hml-lab.com/pa-admin-api/v3/applications  (Admin API)
+
+
+## Description
+Connects via Traefik HTTPS (443) to PingAccess Admin Port "9000"
+Provides PingAccess Admin Console or Admin API access
+
+## Credentials
+
+`Administrator / 2FederateM0re`
+## Expected Output
+Admin heartbeat:
+```shell
+curl -sL https://pa-admin.ping.hml-lab.com/pa/heartbeat.ping
+
+{
+    "template.version": "0.1.T",
+    "cpu.load": 3.09 ,
+    "total.jvm.memory": 515899392 ,
+    "free.jvm.memory": 197895616 ,
+    "used.jvm.memory": 318003776 ,
+    "total.physical.system.memory": 7734947840 ,
+    "total.free.physical.system.memory": 527097856 ,
+    "total.used.physical.system.memory": 7207849984 ,
+    "number.of.cpus": 4 ,
+    "hostname": "pingaccess",
+    "open.client.connections": 1 ,
+    "number.of.applications": 3 ,
+    "number.of.virtual.hosts": 3 ,
+    "last.refresh.time": "2026-08-17T05:53:36.869Z"
+```
+
+Use curl to extract some details of the various Applications configured
+```shell
+curl -sL -u "administrator:2FederateM0re" -H "X-Xsrf-Header: PingAccess" https://pa-admin.ping.hml-lab.com/pa-admin-api/v3/applications | jq -r '["Name","Description", "ContextRoot", "Destination"], (.items [] |[ .name, .description, .contextRoot, .destination]) | @csv '
+"Name","Description","ContextRoot","Destination"
+"anything","","/anything","Site"
+"pingdirectory_rest_api","","/directory/v1","Site"
+"dump-secure","Test Token","/secure","Site"
+```
+# Service: PingDirectory - HTTP
+## URL
+* https://pd.ping.hml-lab.com/directory/v1/  (direct via Traefik)
+* https://myapp.ping.hml-lab.com/directory/v1/  (via PingAccess)
+## Description
+Can connect either:
+* Directly through traefik to pingdirectory using Traefik for HTTP Termination
+* or via PingAccess "Application" which provides authentication
+## Credentials
+via Traefik - will require Basic Auth : 
+`Administrator / 2FederateM0re`
+## Expected Output
+```shell

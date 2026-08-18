@@ -162,6 +162,7 @@ docker compose up -d
 ### Container Status
 View status of deployed containers
 ```shell
+> docker ps
 CONTAINER ID   IMAGE                          COMMAND                  CREATED        STATUS                  PORTS                                                                                                                   NAMES
 76677fab036b   pingidentity/pingaccess        "./bootstrap.sh wait…"   17 hours ago   Up 17 hours (healthy)   1443/tcp, 3000/tcp, 9000/tcp                                                                                            pingaccess
 d8a806e1ded8   ealen/echo-server:0.9.2        "node webserver"         17 hours ago   Up 17 hours                                                                                                                                     echo-server
@@ -175,7 +176,7 @@ a44274a7da7a   pingidentity/pingdirectory     "./bootstrap.sh star…"   23 hour
 ### Start stack and monitor logs
 Redirect Container logs to terminal session - as well as local file for troubleshooting
 ```shell
-docker compose up -d && docker compose logs -f --tail=100 | tee stackstart.log
+> docker compose up -d && docker compose logs -f --tail=100 | tee stackstart.log
 
 ```
 
@@ -193,3 +194,81 @@ traefik                       0.09%     24.2MiB / 7.204GiB    46.5MB / 47.1MB   
 pingdirectory                 2.57%     623.3MiB / 7.204GiB   17.2MB / 9.75MB   2.25GB / 3.13GB
 pingdataconsole               0.20%     498.6MiB / 7.204GiB   1.61MB / 10.2MB   2.08GB / 1.74GB
 ```
+
+### Including additional Product Log files in Docker Logs
+The PingIdentity container images each include an ENV VAR ["TAIL_LOG_FILES"](https://developer.pingidentity.com/devops/reference/containerLogging.html#devops-the-tail_log_files-environment-variable)  that can be used to specify which of the product logs are "tailed" to STDOUT for inclusion in the "docker logs" output.
+
+For Example - 
+* PingFederate [includes only "server.log" and "init.log"](https://github.com/pingidentity/pingidentity-docker-builds/blob/e74423a6bf2fadfd8c3dc901cc9133c923583765/pingfederate/Dockerfile#L308-L309)
+* PingAccess  [only "pingaccess.log"](https://github.com/pingidentity/pingidentity-docker-builds/blob/e74423a6bf2fadfd8c3dc901cc9133c923583765/pingaccess/Dockerfile#L335-L336)
+* PingDirectory is a [bit more inclusive](https://github.com/pingidentity/pingidentity-docker-builds/blob/e74423a6bf2fadfd8c3dc901cc9133c923583765/pingdirectory/Dockerfile#L179-L182)
+
+This "TAIL_LOG_FILES" env var can then be overwritten by providing an alternative value in the Docker Compose.yaml. Note that the full path to the logs files needs to be included for any additional files being added
+
+eg for PingFederate Admin to include "admin.log"
+```shell
+$ docker exec -it pingfederate-admin sh
+
+################################################################################
+                Ping Identity DevOps Docker Image
+
+       Product: PingFederate
+       Version: 13.1.1-alpine_3.24.1-al21
+   DevOps User: hleigh@fwiw-limited.com
+      Hostname: pingfederate-admin
+       Started: 20260816
+################################################################################
+
+                     Security Warning
+
+The server profile being used to configure this Ping Identity Docker Image
+is for demo and documentation purposes only. The configuration contains default
+keys/credentials etc and is not suitable for production as it carries a substantial
+security risk.
+
+For additional information, please see
+https://github.com/pingidentity/pingidentity-devops-getting-started/blob/master/SECURITY.md
+
+################################################################################
+PingFederate:pingfederate-admin:/opt
+> echo ${TAIL_LOG_FILES}
+/opt/out/instance/log/server.log /opt/out/instance/log/init.log
+PingFederate:pingfederate-admin:/opt
+> ls -l /opt/out/instance/log
+total 2460
+-rw-r--r--    1 ping     root          3150 Aug 10 23:59 admin-api.2026-08-10.log
+-rw-r--r--    1 ping     root         19852 Aug 11 03:41 admin-api.2026-08-11.log
+-rw-r--r--    1 ping     root          4172 Aug 12 00:37 admin-api.2026-08-12.log
+-rw-r--r--    1 ping     root          1839 Aug 13 06:04 admin-api.2026-08-13.log
+-rw-r--r--    1 ping     root          5135 Aug 16 23:49 admin-api.2026-08-16.log
+-rw-r--r--    1 ping     root         55697 Aug 17 05:53 admin-api.log
+-rw-r--r--    1 ping     root             0 Aug 10 23:27 admin-event-detail.log
+-rw-r--r--    1 ping     root         11808 Aug 10 23:28 admin.2026-08-10.log
+-rw-r--r--    1 ping     root           116 Aug 13 04:29 admin.2026-08-13.log
+-rw-r--r--    1 ping     root           276 Aug 16 23:48 admin.2026-08-16.log
+-rw-r--r--    1 ping     root          1242 Aug 17 05:22 admin.log
+-rw-r--r--    1 ping     root           189 Aug 10 23:28 audit.log
+-rw-r--r--    1 ping     root          8375 Aug 16 23:40 init.log
+-rw-r--r--    1 ping     root        152036 Aug 17 22:33 jvm-garbage-collection.log
+-rw-r--r--    1 ping     root         48633 Aug 11 02:50 jvm-garbage-collection.log.0
+-rw-r--r--    1 ping     root        466798 Aug 14 06:11 jvm-garbage-collection.log.1
+-rw-r--r--    1 ping     root             0 Aug 10 23:27 provisioner-audit.log
+-rw-r--r--    1 ping     root             0 Aug 10 23:27 provisioner-channel-summary.log
+-rw-r--r--    1 ping     root          1750 Aug 10 23:28 provisioner.2026-08-10.log
+-rw-r--r--    1 ping     root           170 Aug 11 03:40 provisioner.2026-08-11.log
+-rw-r--r--    1 ping     root            78 Aug 16 23:41 provisioner.2026-08-16.log
+-rw-r--r--    1 ping     root           176 Aug 17 03:36 provisioner.log
+-rw-r--r--    1 ping     root             0 Aug 10 23:27 runtime-api.log
+-rw-r--r--    1 ping     root       1660050 Aug 17 22:59 server.log
+-rw-r--r--    1 ping     root             0 Aug 10 23:27 thread-pool-exhaustion-dump.log
+-rw-r--r--    1 ping     root             0 Aug 10 23:27 transaction.log
+```
+We can then set the additional log to be included in the docker compose section for pingfederate-admin
+```yaml
+    environment:
+      - OPERATIONAL_MODE=CLUSTERED_CONSOLE
+      - CLUSTER_NAME=pf
+      - DNS_QUERY_LOCATION=pingfederate-admin,pingfederate
+      - DNS_RECORD_TYPE=A
+      - TAIL_LOG_FILES="/opt/out/instance/log/server.log /opt/out/instance/log/init.log /opt/out/instance/log/admin.log"
+```      

@@ -273,6 +273,8 @@ curl -sL -u "administrator:2FederateM0re" -H "X-Xsrf-Header: PingAccess" https:/
 Can connect either:
 * using "pa" Host - only heartbeat is available
 * using "myapp" host - then "Application configured in PA are available
+* HTTPS "443" traffic redirect to "3000"
+* Let's Encrypt wildcard Cert used
 ## Credentials
 Depends on resource requested eg "/secure"
 ## Expected Output
@@ -379,20 +381,42 @@ curl -sL https://myapp.ping.hml-lab.com/secure/somethingelse?withsomeparam
 </body>
 ```
 
-# Service: PingDirectory - HTTP
+# Service: PingFederate Admin 
 ## URL
-* https://pd.ping.hml-lab.com/directory/v1/  (direct via Traefik)
-* https://myapp.ping.hml-lab.com/directory/v1/  (via PingAccess)
+* https://pf-admin.ping.hml-lab.com/
+* https://pf-admin.ping.hml-lab.com/pf-admin-api/api-docs/ (PF Admin API Docs)
+
 ## Description
-Can connect either:
-* Directly through traefik to pingdirectory using Traefik for HTTP Termination
-* or via PingAccess "Application" which provides authentication
+PingFederate Admin UI - or Admin API 
+* HTTPS (443) rerouted to 9999 internally by Traefik
+* Traefik terminated TLS - avoiding Self signed Cert issues
+
 ## Credentials
-via Traefik - will require Basic Auth : 
 `Administrator / 2FederateM0re`
 ## Expected Output
+PF Admin heartbeat : 
 ```shell
+curl -sL https://pf-admin.ping.hml-lab.com/pf/heartbeat.ping
+{"items":[{
+      "cpu.load": "7.13",
+      "total.jvm.memory": "532.677 MB",
+      "free.jvm.memory": "128.759 MB",
+      "used.jvm.memory": "403.918 MB",
+      "total.physical.system.memory": "7.735 GB",
+      "total.free.physical.system.memory": "480.367 MB",
+      "total.used.physical.system.memory": "7.255 GB",
+      "number.of.cpus": "4",
+      "response.statistics.count": "0",
+      "response.statistics.window.seconds": "300",
+      "response.time.statistics.90.percentile": "0.0",
+      "response.time.statistics.max": "0.0",
+      "response.time.statistics.mean": "0.0",
+      "response.time.statistics.min": "0.0",
+      "response.concurrency.statistics.90.percentile": "0.0",
+      "response.concurrency.statistics.max": "0.0",
+
 ```
+
 
 # Service: PingDirectory - HTTP
 ## URL

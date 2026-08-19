@@ -394,7 +394,7 @@ PingFederate Admin UI - or Admin API
 ## Credentials
 `Administrator / 2FederateM0re`
 ## Expected Output
-PF Admin heartbeat : 
+### PingFederate Admin heartbeat : 
 ```shell
 curl -sL https://pf-admin.ping.hml-lab.com/pf/heartbeat.ping
 {"items":[{
@@ -416,19 +416,44 @@ curl -sL https://pf-admin.ping.hml-lab.com/pf/heartbeat.ping
       "response.concurrency.statistics.max": "0.0",
 
 ```
+### PingFederate Admin API
+```shell
+curl -sL -u "Administrator:2FederateM0re" 'https://pf-admin.ping.hml-lab.com/pf-admin-api/v1/administrativeAccounts'  -H 'accept: application/json' -H 'X-XSRF-Header: PingFederate' | jq
+{
+  "items": [
+    {
+      "username": "Administrator",
+      "encryptedPassword": "OBF:JWE:eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2Iiwia2lkIjoiRW1JY1UxOVdueSIsInZlcnNpb24iOiIxMy4xLjEuMCJ9..4ciH7EL1QOjIJQvbCmuO4g.In7qam1ebD4S6q2bU5j_DcPS9XFvLV44s0EOc4ozjJrLzcdsh_1af5bYhP3EjZXh_k-IK4wEHH9xQuJzdt4WRA.soGEYkV_WeH4qMYgIX4j9Q",
+      "description": "Initial administrator user.",
+      "auditor": false,
+      "active": true,
+      "roles": [
+        "DATA_COLLECTION_ADMINISTRATOR",
+        "ADMINISTRATOR",
+        "USER_ADMINISTRATOR",
+        "CRYPTO_ADMINISTRATOR",
+        "EXPRESSION_ADMINISTRATOR"
+      ]
+    }
+  ]
+}
+```
 
 
-# Service: PingDirectory - HTTP
+# Service: PingFederate Engine
 ## URL
-* https://pd.ping.hml-lab.com/directory/v1/  (direct via Traefik)
-* https://myapp.ping.hml-lab.com/directory/v1/  (via PingAccess)
+* https://pf.ping.hml-lab.com/  (direct via Traefik)
+
 ## Description
-Can connect either:
-* Directly through traefik to pingdirectory using Traefik for HTTP Termination
-* or via PingAccess "Application" which provides authentication
+Idp Initiated SAML SSO connection to Echo Server Service
 ## Credentials
-via Traefik - will require Basic Auth : 
-`Administrator / 2FederateM0re`
+Uses included HTML Form Adapter via PD as PCV - so can use any "user.0" - "user.4" account with password "2FederateM0re"
+
 ## Expected Output
 ```shell
+Suggest using browser to :
+https://pf.ping.hml-lab.com/idp/startSSO.ping?PartnerSpId=https%3A%2F%2Fecho.ping.hml-lab.com
+
+And either SAML Trace or decode the resultant SAML Token included in the response from the echo-server.
+
 ```

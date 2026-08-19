@@ -9,3 +9,4 @@
    * [Validating Deployment](TLDR#Validating-Deployment)
 * [[Traefik Setup]]
 * [[Ping Stack]]
+* [[URLs configured with sample]]
